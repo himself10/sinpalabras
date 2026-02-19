@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Oportunidad 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--primary:#ff4d6d;
+--secondary:#ff8fa3;
+--bg1:#ffe5ec;
+--bg2:#ffc2d1;
+--dark:#2b2b2b;
+--white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,var(--bg1),var(--bg2));
+color:var(--dark);
+overflow-x:hidden;
+}
+section{padding:80px 20px;text-align:center;}
+h1,h2{font-family:'Playfair Display',serif;}
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+.hero h1{
+font-size:clamp(2.5rem,6vw,4rem);
+color:var(--primary);
+margin-bottom:20px;
+}
+.hero p{
+max-width:800px;
+font-size:1.2rem;
+line-height:1.8;
+margin-bottom:25px;
+}
+.gif-container{
+width:100%;
+max-width:420px;
+margin:30px auto;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+.gif-container iframe{width:100%;height:100%;}
+.buttons{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
+button{
+background:var(--primary);
+color:var(--white);
+border:none;
+padding:15px 35px;
+border-radius:50px;
+font-size:1rem;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+button:hover{
+background:var(--secondary);
+transform:translateY(-3px) scale(1.05);
+}
+.card{
+background:var(--white);
+max-width:850px;
+margin:40px auto;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+.card.visible{opacity:1;transform:translateY(0);}
+footer{
+padding:50px 20px;
+text-align:center;
+background:var(--primary);
+color:var(--white);
+font-size:1.1rem;
+}
+.heart{
+position:fixed;
+font-size:22px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+@keyframes float{
+0%{transform:translateY(100vh) scale(0);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1);opacity:0;}
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+/* Carta */
+.envelope-wrapper{display:flex;justify-content:center;margin-top:60px;}
+.envelope{
+position:relative;
+width:320px;
+height:200px;
+background:#f8c8dc;
+border-radius:10px;
+cursor:pointer;
+transition:transform 0.6s ease;
+}
+.envelope:before{
+content:"";
+position:absolute;
+width:0;height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-bottom:100px solid #ff8fa3;
+top:-100px;
+left:0;
+transform-origin:top;
+transition:transform 0.6s ease;
+}
+.letter{
+position:absolute;
+background:white;
+width:90%;
+height:160px;
+top:20px;
+left:5%;
+border-radius:10px;
+padding:20px;
+font-size:0.9rem;
+line-height:1.5;
+text-align:left;
+transform:translateY(0);
+transition:transform 0.6s ease;
+overflow:auto;
+}
+.envelope.open:before{transform:rotateX(180deg);} 
+.envelope.open .letter{transform:translateY(-120px);} 
+@media(max-width:600px){
+.hero p{font-size:1rem;}
+button{width:100%;max-width:260px;}
+.card{padding:25px;}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<h1>Solo Quiero Una Oportunidad 💌</h1>
+<p>
+Sé que no hablamos mucho. Y tal vez no soy todavía alguien importante en tu rutina.
+Pero cada vez que coincidimos, me quedo con ganas de saber más de ti.
+No quiero prometerte perfección, quiero prometerte intención real.
+Quiero demostrarte que puedo estar, escuchar y cuidar.
+</p>
+
+<div class="gif-container">
+<iframe src="https://giphy.com/embed/JGNmo9nBmmy8U" frameBorder="0" allowFullScreen></iframe>
+</div>
+
+<p>
+No te pido que sientas lo mismo ahora.
+Solo te pido que me des la oportunidad de demostrarte que no te voy a defraudar.
+</p>
+
+<div class="buttons">
+<button onclick="playMusic()">🎵 Reproducir música</button>
+<button onclick="openEnvelope()">💖 Abrir carta</button>
+</div>
+
+<audio id="bgMusic" src="lo-que-pide.mp3"></audio>
+</section>
+
+<section>
+<div class="card">
+<h2>Lo que siento</h2>
+<p>
+No es solo que me gustes.
+Es la tranquilidad que me transmite imaginar una conversación larga contigo.
+Es la curiosidad de descubrir lo que te hace feliz.
+Es querer formar parte, aunque sea poquito a poco, de tu mundo.
+</p>
+</div>
+
+<div class="card">
+<h2>Lo que prometo</h2>
+<p>
+Prometo respeto.
+Prometo honestidad.
+Prometo intentar cada día ser alguien que sume en tu vida.
+Prometo demostrar con hechos lo que ahora escribo con palabras.
+</p>
+</div>
+
+<div class="card">
+<h2>Lo único que pido</h2>
+<p>
+Un café.
+Una cita.
+Una conversación más larga.
+Un "vamos a ver qué pasa".
+Solo una oportunidad.
+</p>
+</div>
+
+<div class="envelope-wrapper">
+<div class="envelope" id="envelope">
+<div class="letter">
+<h3>Para ti 💗</h3>
+<p>
+Quizá esto te sorprenda.
+Quizá no lo esperabas.
+Pero prefiero intentarlo que quedarme con la duda.
+No quiero presionarte, solo quiero darte razones para confiar.
+Si me das la oportunidad, prometo no defraudarte.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+Gracias por leer hasta aquí. Pase lo que pase, gracias por existir 💖
+</footer>
+
+<script>
+function playMusic(){
+const music=document.getElementById('bgMusic');
+music.play();
+}
+function openEnvelope(){
+document.getElementById('envelope').classList.toggle('open');
+}
+function revealCards(){
+const cards=document.querySelectorAll('.card');
+const trigger=window.innerHeight*0.85;
+cards.forEach(card=>{
+const top=card.getBoundingClientRect().top;
+if(top<trigger){card.classList.add('visible');}
+});
+}
+window.addEventListener('scroll',revealCards);
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='💖';
+heart.style.left=Math.random()*100+'vw';
+heart.style.animationDuration=(Math.random()*3+3)+'s';
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
